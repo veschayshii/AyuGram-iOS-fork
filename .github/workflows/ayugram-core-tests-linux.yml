@@ -1,0 +1,20 @@
+name: AyuGramCore tests (Linux)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Swiftgram/AyuGramCore/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:5.10-jammy
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SQLite
+        run: apt-get update && apt-get install -y --no-install-recommends libsqlite3-dev
+      - name: Run tests
+        working-directory: Swiftgram/AyuGramCore
+        run: swift test
