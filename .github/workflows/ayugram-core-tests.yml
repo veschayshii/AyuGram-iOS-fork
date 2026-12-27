@@ -1,0 +1,29 @@
+name: AyuGramCore tests
+
+on:
+  push:
+    paths:
+      - 'Swiftgram/AyuGramCore/**'
+      - '.github/workflows/ayugram-core-tests.yml'
+  pull_request:
+    paths:
+      - 'Swiftgram/AyuGramCore/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run AyuGramCore tests
+        working-directory: Swiftgram/AyuGramCore
+        run: swift test
