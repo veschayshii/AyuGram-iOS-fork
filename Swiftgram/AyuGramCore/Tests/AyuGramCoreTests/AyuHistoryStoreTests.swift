@@ -32,6 +32,7 @@ final class AyuHistoryStoreTests: XCTestCase {
             date: 500,
             editDate: 600,
             views: 7,
+            entityCreateDate: entityCreateDate,
             text: text,
             textEntities: Data([1, 2, 3]),
             mediaPath: "/tmp/photo.jpg",
@@ -40,8 +41,7 @@ final class AyuHistoryStoreTests: XCTestCase {
             documentSerialized: Data([4, 5]),
             thumbsSerialized: Data([6]),
             documentAttributesSerialized: Data([7, 8, 9]),
-            mimeType: "image/jpeg",
-            entityCreateDate: entityCreateDate
+            mimeType: "image/jpeg"
         )
     }
 
