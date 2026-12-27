@@ -11,12 +11,14 @@ let package = Package(
         .library(name: "AyuGramCore", targets: ["AyuGramCore"])
     ],
     targets: [
+        .systemLibrary(
+            name: "CSQLite",
+            path: "Sources/CSQLite"
+        ),
         .target(
             name: "AyuGramCore",
-            path: "Sources/AyuGramCore",
-            linkerSettings: [
-                .linkedLibrary("sqlite3")
-            ]
+            dependencies: ["CSQLite"],
+            path: "Sources/AyuGramCore"
         ),
         .testTarget(
             name: "AyuGramCoreTests",
