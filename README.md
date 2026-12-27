@@ -45,6 +45,25 @@ The app is built by GitHub Actions as unsigned IPAs. Sign them with your own cer
 
 `ci/` contains the build driver and the checks that run before the full build.
 
+## AyuGramCore (own Swift core)
+
+This fork ships an additional standalone Swift package, [`Swiftgram/AyuGramCore`](Swiftgram/AyuGramCore/README.md):
+
+- `AyuSettings` — thread-safe `UserDefaults` settings with Android-compatible keys (`ayuconfig` suite).
+- `AyuGhostPolicy` / `AyuGhostModeController` — ghost mode rules and temporary read-packet override.
+- `AyuHistoryStore` — SQLite storage for deleted messages and edit revisions (same tables/queries as AyuGram4A).
+- `AyuFilter` — regex filters with multiline / case-insensitive matching and per-message cache.
+- `AyuSavePolicy` / `AyuHistoryManager` — per-chat save rules (bots, media, formatting) and high-level API.
+
+Run its tests on macOS:
+
+```bash
+cd Swiftgram/AyuGramCore
+swift test
+```
+
+CI workflow: `.github/workflows/ayugram-core-tests.yml`. Integration notes: `Swiftgram/AyuGramCore/docs/INTEGRATION.md`, build instructions: `Swiftgram/AyuGramCore/docs/BUILD-IPA.md`.
+
 ## Updating to a new Swiftgram or Telegram version
 
 Fetch the new upstream revision into the `upstream` branch, then merge `upstream` into `standard` and `standard` into `custom`, resolving any conflicts.
