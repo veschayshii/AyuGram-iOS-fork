@@ -416,7 +416,8 @@ public final class AyuHistoryStore {
         LIMIT 1;
         """
         let args: [Arg] = [.int64(userId), .int64(dialogId), .int64(topicId), .int32(messageId)]
-        guard let stmt = try prepare(sql) else { return nil }
+        let db = try requireDB()
+        let stmt = try prepare(sql)
         defer { sqlite3_finalize(stmt) }
         try bind(args, to: stmt)
         let code = sqlite3_step(stmt)
@@ -426,7 +427,7 @@ public final class AyuHistoryStore {
         if code == SQLITE_DONE {
             return nil
         }
-        throw AyuHistoryStoreError.stepFailed(String(cString: sqlite3_errmsg(requireDB())))
+        throw AyuHistoryStoreError.stepFailed(String(cString: sqlite3_errmsg(db)))
     }
 
     private func insert(into table: Table, record: AyuMessageRecord) throws -> Int64 {
